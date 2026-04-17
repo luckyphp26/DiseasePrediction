@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Disease Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthPredict AI</span>
+            </a>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#predict" class="nav-link">Predict</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link" id="loginBtn">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Homepage -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">AI Disease Prediction</span>
+                    <br>System
+                </h1>
+                <p class="hero-description">
+                    Get instant health insights powered by artificial intelligence. 
+                    Simply input your symptoms and receive preliminary disease predictions 
+                    with recommended precautions and next steps.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#predict" class="btn btn-primary">
+                        <i class="fas fa-stethoscope"></i>
+                        Start Prediction
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Diseases</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Symptoms</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <i class="fas fa-virus"></i>
+                    <span>Virus Detection</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Analysis</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-shield-virus"></i>
+                    <span>Prevention Tips</span>
+                </div>
+                <div class="hero-illustration">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to get your health insights</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h3>Select Symptoms</h3>
+                    <p>Choose from our comprehensive list of symptoms you're experiencing</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our advanced algorithm analyzes your symptoms against our database</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>Receive detailed predictions with causes, precautions, and advice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="predict" class="prediction-section">
+        <div class="container">
+            <h2 class="section-title">Disease Prediction</h2>
+            <p class="section-subtitle">Select your symptoms below for an AI-powered health assessment</p>
+            
+            <div class="prediction-container">
+                <!-- Symptom Selection Form -->
+                <div class="symptom-form" id="symptomForm">
+                    <div class="form-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Select Your Symptoms</h3>
+                        <p>Choose all symptoms that apply to you</p>
+                    </div>
+                    
+                    <div class="symptoms-grid" id="symptomsGrid">
+                        <!-- Symptoms will be generated by JavaScript -->
+                    </div>
+
+                    <div class="selected-symptoms" id="selectedSymptoms">
+                        <h4><i class="fas fa-check-circle"></i> Selected Symptoms: <span id="symptomCount">0</span></h4>
+                        <div class="selected-tags" id="selectedTags"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-outline" id="clearBtn">
+                            <i class="fas fa-eraser"></i>
+                            Clear All
+                        </button>
+                        <button class="btn btn-primary" id="predictBtn">
+                            <i class="fas fa-search-plus"></i>
+                            Predict Disease
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading Animation -->
+                <div class="loading-container" id="loadingContainer">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <div class="dna-helix">
+                            <div class="strand"></div>
+                            <div class="strand"></div>
+                        </div>
+                    </div>
+                    <h3>Analyzing Symptoms...</h3>
+                    <p>Our AI is processing your health data</p>
+                    <div class="loading-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-container" id="resultsContainer">
+                    <div class="results-header">
+                        <i class="fas fa-notes-medical"></i>
+                        <h3>Prediction Results</h3>
+                    </div>
+                    
+                    <div class="result-card" id="resultCard">
+                        <div class="disease-header">
+                            <div class="disease-icon" id="diseaseIcon">
+                                <i class="fas fa-disease"></i>
+                            </div>
+                            <div class="disease-info">
+                                <h2 id="diseaseName">Loading...</h2>
+                                <span class="confidence" id="confidence">Confidence: 0%</span>
+                            </div>
+                        </div>
+
+                        <div class="result-sections">
+                            <div class="result-section">
+                                <h4><i class="fas fa-question-circle"></i> Possible Causes</h4>
+                                <ul id="causesList"></ul>
+                            </div>
+
+                            <div class="result-section">
+                                <h4><i class="fas fa-shield-alt"></i> Precautions</h4>
+                                <ul id="precautionsList"></ul>
+                            </div>
+
+                            <div class="result-section">
+                                <h4><i class="fas fa-pills"></i> Recommended Actions</h4>
+                                <ul id="actionsList"></ul>
+                            </div>
+                        </div>
+
+                        <div class="doctor-warning">
+                            <i class="fas fa-user-md"></i>
+                            <div>
+                                <h4>Important Notice</h4>
+                                <p>This is an AI-based preliminary assessment and should not replace professional medical advice. Please consult a healthcare provider for accurate diagnosis and treatment.</p>
+                            </div>
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-outline" id="newPredictionBtn">
+                                <i class="fas fa-redo"></i>
+                                New Prediction
+                            </button>
+                            <button class="btn btn-primary" id="printResultBtn">
+                                <i class="fas fa-print"></i>
+                                Print Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About Our System</h2>
+                    <p>
+                        HealthPredict AI uses advanced machine learning algorithms to analyze 
+                        symptom patterns and provide preliminary disease predictions. Our system 
+                        is trained on extensive medical datasets and continuously improves its 
+                        accuracy through ongoing research.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-database"></i>
+                            <div>
+                                <h4>Extensive Database</h4>
+                                <p>Access to thousands of symptom-disease correlations</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-lock"></i>
+                            <div>
+                                <h4>Privacy First</h4>
+                                <p>Your health data is never stored or shared</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-sync-alt"></i>
+                            <div>
+                                <h4>Always Updated</h4>
+                                <p>Regular updates with latest medical research</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <h4>Accessible</h4>
+                                <p>Available 24/7 from anywhere in the world</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <i class="fas fa-brain"></i>
+                            <span>Neural Networks</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Data Analytics</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-robot"></i>
+                            <span>Machine Learning</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-dna"></i>
+                            <span>Medical AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>Health Assistant</span>
+            </div>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    <p>Hello! I'm your health assistant. How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="chatSendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            <div class="tab-content active" id="loginTab">
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" placeholder="Enter your password">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </form>
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-buttons">
+                        <button class="social-btn google">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button class="social-btn apple">
+                            <i class="fab fa-apple"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="signupTab">
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" placeholder="Confirm your password">
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox">
+                        <span>I agree to the Terms & Conditions</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>HealthPredict AI</span>
+                    </a>
+                    <p>Empowering health decisions with artificial intelligence</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#predict">Predict</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Health Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HealthPredict AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
